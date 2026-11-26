@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Радио Вечер FM 99.3 – На живо</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231B3FA0'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='%23FFD23F' font-family='Arial' font-weight='900'>В</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1B3FA0;--deep:#0E2468;--sun:#FFD23F;--paper:#F6F7FB;--ink:#101828;--mute:#5B6478}
+*{box-sizing:border-box;margin:0}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
+header{background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none}
+.logo b{width:44px;height:44px;border-radius:12px;background:var(--sun);color:var(--deep);display:grid;place-items:center;font:800 24px Unbounded}
+.logo span{font:800 20px Unbounded;letter-spacing:-.5px}
+.logo small{display:block;font:600 12px Manrope;opacity:.8;letter-spacing:0}
+nav{display:flex;gap:22px;font-weight:600;font-size:15px}
+nav a{color:#fff;text-decoration:none;opacity:.85}
+.hero{background:linear-gradient(160deg,var(--blue),var(--deep));color:#fff;padding:48px 5vw 64px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.freq{font:800 clamp(64px,12vw,140px)/0.9 Unbounded;color:var(--sun);letter-spacing:-4px}
+.freq small{font-size:.28em;letter-spacing:0;color:#fff;margin-left:8px}
+.live{display:inline-flex;align-items:center;gap:8px;background:#ffffff22;padding:6px 14px;border-radius:99px;font-weight:800;font-size:13px;margin-bottom:18px}
+.live i{width:9px;height:9px;border-radius:50%;background:#ff4d4d;animation:p 1.4s infinite}
+@keyframes p{50%{opacity:.25}}
+.hero p{max-width:46ch;opacity:.85;margin-top:14px;line-height:1.55}
+.deck{background:#fff;color:var(--ink);border-radius:22px;padding:26px;box-shadow:0 18px 50px #0006}
+.deck h3{font:600 13px Manrope;color:var(--mute)}
+.np{display:flex;gap:14px;align-items:center;margin:8px 0 18px;min-height:64px}
+.np img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:#E4E7F0;display:none}
+.np h2{font:800 17px Unbounded;line-height:1.25}
+.np p{color:var(--mute);font-size:14px;margin:4px 0 0;opacity:1}
+.ctrl{display:flex;align-items:center;gap:14px}
+.ctrl button{border:0;cursor:pointer;border-radius:50%;background:#EEF2FF;color:var(--blue);width:48px;height:48px;font-size:18px}
+#play{width:76px;height:76px;background:var(--blue);color:#fff;font-size:28px}
+#play:hover{background:var(--deep)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.eq{display:flex;align-items:flex-end;gap:4px;height:44px;margin-left:auto}
+.eq i{width:7px;background:var(--blue);border-radius:3px;height:8px}
+.on .eq i{animation:b .9s infinite ease-in-out}
+.eq i:nth-child(2){animation-delay:.15s!important}.eq i:nth-child(3){animation-delay:.3s!important}.eq i:nth-child(4){animation-delay:.45s!important}.eq i:nth-child(5){animation-delay:.6s!important}
+@keyframes b{0%,100%{height:8px}50%{height:44px}}
+.bar{height:6px;background:#E4E7F0;border-radius:9px;margin-top:20px;overflow:hidden}
+.bar div{height:100%;width:0;background:var(--sun)}
+.vol{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:13px;color:var(--mute)}
+.vol input{flex:1;accent-color:var(--blue)}
+#conn{display:none;width:100%;padding:16px;border:0;border-radius:14px;background:var(--blue);color:#fff;font:800 15px Unbounded;cursor:pointer}
+.offline #conn{display:block}.offline .ctrl,.offline .bar,.offline .vol{display:none}
+main{padding:44px 5vw}
+h2.sec{font:800 22px Unbounded;margin-bottom:18px}
+.sts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.st{background:#fff;border:2px solid #E4E7F0;border-radius:16px;padding:18px;text-align:left;cursor:pointer;font:inherit}
+.st:hover,.st.act{border-color:var(--blue)}
+.st.act{background:#EEF2FF}
+.st b{display:block;font:800 17px Unbounded;color:var(--blue)}
+.st span{color:var(--mute);font-size:14px}
+.req{margin-top:40px;background:#fff;border-radius:16px;padding:22px}
+.req h3{font:800 17px Unbounded;margin-bottom:12px}
+.req input{width:100%;padding:12px 14px;border:2px solid #E4E7F0;border-radius:12px;font:inherit}
+#res button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #EEF0F6;padding:10px 4px;font:inherit;cursor:pointer}
+#res button:hover{background:#EEF2FF}
+#res small{color:var(--mute)}
+#panel{display:none;position:fixed;inset:0;background:#000a;z-index:9;place-items:center}
+#panel.show{display:grid}
+#panel>div{background:#fff;border-radius:18px;padding:24px;width:min(560px,92vw);max-height:92vh;overflow:auto}
+#panel input,#panel textarea{width:100%;padding:10px;font:14px monospace;border:2px solid #E4E7F0;border-radius:10px;margin:6px 0 12px}
+#panel textarea{height:130px}
+#panel button{padding:10px 18px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:800;cursor:pointer;margin-right:8px}
+#panel label{font-size:13px;color:var(--mute);font-weight:600}
+@media(max-width:800px){.hero{grid-template-columns:1fr}nav{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" id="logo"><b>В</b><span>Радио Вечер<small>Музиката на вечерта</small></span></div>
+  <nav><a href="#">Програма</a><a href="#">Водещи</a><a href="#">Новини</a><a href="#">Контакти</a></nav>
+</header>
+
+<section class="hero offline" id="hero">
+  <div>
+    <div class="live"><i></i>НА ЖИВО</div>
+    <div class="freq">99.3<small>FM</small></div>
+    <p>Най-доброто от българската и световната музика – без прекъсване, цял ден.</p>
+  </div>
+  <div class="deck">
+    <h3>Сега в ефира</h3>
+    <div class="np"><img id="cover" alt=""><div><h2 id="title">Вечерен микс</h2><p id="artist">Радио Вечер</p></div></div>
+    <button id="conn">Свържи се с ефира</button>
+    <div class="ctrl">
+      <button id="prev" aria-label="Назад">⏮</button>
+      <button id="play" aria-label="Пусни / спри">▶</button>
+      <button id="next" aria-label="Напред">⏭</button>
+      <div class="eq"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="vol"><span>Звук</span><input id="vol" type="range" min="0" max="100" value="50" aria-label="Сила на звука"></div>
+  </div>
+</section>
+
+<main>
+  <h2 class="sec">Нашите честоти и потоци</h2>
+  <div class="sts" id="sts"></div>
+  <div class="req">
+    <h3>Изпрати заявка</h3>
+    <input id="q" placeholder="Изпълнител или песен…" autocomplete="off">
+    <div id="res"></div>
+  </div>
+</main>
+
+<div id="panel"><div>
+  <h3>Настройки</h3>
+  <label>Client ID от Spotify Developer Dashboard</label>
+  <input id="cid" placeholder="напр. 1a2b3c…">
+  <label>Redirect URI (сложи точно този в приложението):</label>
+  <input id="ruri" readonly>
+  <label>Потоци – по един ред: Име | Spotify линк (плейлист, албум, песен, изпълнител)</label>
+  <textarea id="cfg"></textarea>
+  <button id="save">Запази</button><button id="close" style="background:#E4E7F0;color:#101828">Затвори</button>
+  <button id="logout" style="background:#fff0f0;color:#b42318;float:right;margin:0">Излез от акаунта</button>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const LS=(k,v)=>v===undefined?localStorage.getItem(k):v===null?localStorage.removeItem(k):localStorage.setItem(k,v);
+const REDIRECT=location.origin+location.pathname;
+const DEFAULTS=[
+ ["Вечерен микс","https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M"],
+ ["Хитове","https://open.spotify.com/playlist/37i9dQZF1DX0XUsuxWHRQd"],
+ ["Спокойно","https://open.spotify.com/playlist/37i9dQZF1DX4sWSpwq3LiO"]
+];
+let list;try{list=JSON.parse(LS('rv2'))||DEFAULTS}catch(e){list=DEFAULTS}
+let cur=0,player=null,deviceId=null,paused=true,last=null,lastAt=0;
+
+/* ---------- Spotify auth (PKCE) ---------- */
+const b64=a=>btoa(String.fromCharCode(...a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function login(){
+  const v=b64(crypto.getRandomValues(new Uint8Array(48)));LS('rv_v',v);
+  const ch=b64(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v))));
+  const p=new URLSearchParams({response_type:'code',client_id:LS('rv_cid'),redirect_uri:REDIRECT,code_challenge_method:'S256',code_challenge:ch,
+    scope:'streaming user-read-email user-read-private user-read-playback-state user-modify-playback-state'});
+  location.href='https://accounts.spotify.com/authorize?'+p;
+}
+async function tokenReq(params){
+  const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:new URLSearchParams({client_id:LS('rv_cid'),...params})});
+  const j=await r.json();
+  if(j.access_token){LS('rv_at',j.access_token);LS('rv_exp',String(Date.now()+j.expires_in*1000-60000));if(j.refresh_token)LS('rv_rt',j.refresh_token)}
+  return j;
+}
+async function getToken(){
+  if(LS('rv_at')&&Date.now()<+LS('rv_exp'))return LS('rv_at');
+  const j=await tokenReq({grant_type:'refresh_token',refresh_token:LS('rv_rt')});
+  return j.access_token;
+}
+async function api(method,path,body){
+  const r=await fetch('https://api.spotify.com/v1'+path,{method,headers:{Authorization:'Bearer '+await getToken(),'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  return r.status===204?null:r.json().catch(()=>null);
+}
+
+/* ---------- Player ---------- */
+function loadSDK(){
+  window.onSpotifyWebPlaybackSDKReady=()=>{
+    player=new Spotify.Player({name:'Радио Вечер',getOAuthToken:cb=>getToken().then(cb),volume:(+$('vol').value)/100});
+    player.addListener('ready',({device_id})=>{deviceId=device_id;$('hero').classList.remove('offline')});
+    player.addListener('authentication_error',()=>{LS('rv_rt',null);LS('rv_at',null);$('hero').classList.add('offline')});
+    player.addListener('player_state_changed',s=>{
+      if(!s)return;
+      last=s;lastAt=Date.now();paused=s.paused;
+      const t=s.track_window.current_track;
+      $('title').textContent=t.name;
+      $('artist').textContent=t.artists.map(a=>a.name).join(', ');
+      const im=t.album.images[0];$('cover').style.display=im?'block':'none';if(im)$('cover').src=im.url;
+      ui();
+    });
+    player.connect();
+  };
+  const s=document.createElement('script');s.src='https://sdk.scdn.co/spotify-player.js';document.head.appendChild(s);
+}
+function ui(){$('play').textContent=paused?'▶':'❚❚';$('hero').classList.toggle('on',!paused)}
+setInterval(()=>{if(last&&last.duration){const pos=last.position+(paused?0:Date.now()-lastAt);$('prog').style.width=Math.min(100,pos/last.duration*100)+'%'}},500);
+
+const parse=u=>{const m=u.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|artist|episode|show)\/([A-Za-z0-9]+)/);return m?{type:m[1],uri:`spotify:${m[1]}:${m[2]}`}:null};
+async function playLink(link){
+  if(!player||!deviceId)return;
+  player.activateElement();
+  const p=link.startsWith('spotify:')?{type:link.split(':')[1],uri:link}:parse(link);
+  if(!p)return;
+  const body=(p.type==='track'||p.type==='episode')?{uris:[p.uri]}:{context_uri:p.uri};
+  await api('PUT','/me/player/play?device_id='+deviceId,body);
+}
+function render(){
+  $('sts').innerHTML='';
+  list.forEach((s,i)=>{
+    const b=document.createElement('button');b.className='st'+(i===cur?' act':'');
+    b.innerHTML=`<b>${(95+i*2.2).toFixed(1)} FM</b><span></span>`;
+    b.querySelector('span').textContent=s[0];
+    b.onclick=()=>{cur=i;render();playLink(s[1])};
+    $('sts').appendChild(b);
+  });
+}
+
+/* ---------- Контроли ---------- */
+$('play').onclick=()=>{if(!player)return;player.activateElement();player.togglePlay()};
+$('next').onclick=()=>player&&player.nextTrack();
+$('prev').onclick=()=>player&&player.previousTrack();
+$('vol').oninput=e=>player&&player.setVolume(e.target.value/100);
+$('conn').onclick=()=>{if(!LS('rv_cid'))openPanel();else login()};
+let qt;
+$('q').oninput=e=>{clearTimeout(qt);const q=e.target.value.trim();if(q.length<2){$('res').innerHTML='';return}
+  qt=setTimeout(async()=>{
+    if(!LS('rv_rt'))return;
+    const j=await api('GET','/search?type=track&limit=6&q='+encodeURIComponent(q));
+    $('res').innerHTML='';
+    (j&&j.tracks?j.tracks.items:[]).forEach(t=>{
+      const b=document.createElement('button');
+      b.innerHTML='<span></span><br><small></small>';
+      b.querySelector('span').textContent=t.name;
+      b.querySelector('small').textContent=t.artists.map(a=>a.name).join(', ');
+      b.onclick=()=>{playLink(t.uri);$('res').innerHTML='';$('q').value=''};
+      $('res').appendChild(b);
+    });
+  },350)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&player&&!paused)player.pause()});
+
+/* ---------- Скрити настройки: 3 бързи клика върху логото ---------- */
+function openPanel(){
+  $('cid').value=LS('rv_cid')||'';$('ruri').value=REDIRECT;
+  $('cfg').value=list.map(s=>s.join(' | ')).join('\n');
+  $('panel').classList.add('show');
+}
+let clicks=0,ct;
+$('logo').onclick=()=>{clicks++;clearTimeout(ct);ct=setTimeout(()=>clicks=0,900);if(clicks>=3){clicks=0;openPanel()}};
+$('close').onclick=()=>$('panel').classList.remove('show');
+$('save').onclick=()=>{
+  const cid=$('cid').value.trim();if(cid)LS('rv_cid',cid);
+  const n=$('cfg').value.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(a=>a.length>=2&&a[1]);
+  if(n.length){list=n;LS('rv2',JSON.stringify(n));cur=0;render()}
+  $('panel').classList.remove('show');
+};
+$('logout').onclick=()=>{['rv_at','rv_rt','rv_exp','rv_v'].forEach(k=>LS(k,null));location.href=REDIRECT};
+
+/* ---------- Старт ---------- */
+(async()=>{
+  render();
+  const code=new URLSearchParams(location.search).get('code');
+  if(code){
+    await tokenReq({grant_type:'authorization_code',code,redirect_uri:REDIRECT,code_verifier:LS('rv_v')});
+    history.replaceState(null,'',REDIRECT);
+  }
+  if(LS('rv_rt'))loadSDK();
+})();
+</script>
+</body>
+</html>
